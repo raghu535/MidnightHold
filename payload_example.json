@@ -1,0 +1,23 @@
+{
+    "ucp_version": "2026-01-11",
+    "intent": "RESERVE",
+    "line_items": [
+        {
+            "id": "flight_ua123_sfo_nrt",
+            "quantity": 1
+        }
+    ],
+    "extensions": {
+        "dev.ucp.payment.deferred": {
+            "payment_processing": {
+                "mode": "AUTHORIZE_ONLY",
+                "capture_deadline": "2026-01-14T03:00:00Z",
+                "auto_action_on_expiry": "VOID"
+            },
+            "hold_policy": {
+                "source_policy_id": "POLICY_US_DOT_24H_FREE_CANCEL",
+                "guarantee_instrument_token": "tok_ap2_secure_8832a"
+            }
+        }
+    }
+}

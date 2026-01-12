@@ -1,0 +1,45 @@
+{
+  "$id": "https://schemas.ucp.dev/extensions/payment/deferred-v1.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UCP Deferred Payment Extension",
+  "description": "Configures a checkout session for 'Auth-Only' or 'Courtesy Hold' behavior common in travel.",
+  "type": "object",
+  "required": ["payment_processing", "hold_policy"],
+  "properties": {
+    "payment_processing": {
+      "type": "object",
+      "required": ["mode", "currency"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["AUTHORIZE_ONLY", "COURTESY_HOLD"],
+          "description": "AUTHORIZE_ONLY locks funds on a card. COURTESY_HOLD reserves inventory without a card ping (common for 24h airline holds)."
+        },
+        "capture_deadline": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 timestamp when the hold will strictly expire."
+        },
+        "auto_action_on_expiry": {
+          "type": "string",
+          "enum": ["VOID", "CAPTURE"],
+          "default": "VOID",
+          "description": "Safety valve: ensures the hold is killed if the agent crashes or user doesn't reply."
+        }
+      }
+    },
+    "hold_policy": {
+      "type": "object",
+      "properties": {
+        "source_policy_id": {
+          "type": "string",
+          "description": "Reference ID to the DOT 24h rule or Hotel Cancellation Policy found during Discovery."
+        },
+        "guarantee_instrument_token": {
+          "type": "string",
+          "description": "Tokenized ref to the user's card (via AP2) used only for the guarantee."
+        }
+      }
+    }
+  }
+}

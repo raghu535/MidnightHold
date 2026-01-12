@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+google-cloud-firestore
+google-cloud-scheduler
+requests
+httpx
+pydantic
+python-dotenv
+mcp

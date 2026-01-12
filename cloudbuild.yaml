@@ -1,0 +1,28 @@
+steps:
+  # Build the container image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/midnight-hold-agent', '.']
+
+  # Push the container image to Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/midnight-hold-agent']
+
+  # Deploy container image to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - 'run'
+      - 'deploy'
+      - 'midnight-hold-service'
+      - '--image'
+      - 'gcr.io/$PROJECT_ID/midnight-hold-agent'
+      - '--region'
+      - 'us-central1'
+      - '--platform'
+      - 'managed'
+      - '--allow-unauthenticated'
+      - '--set-env-vars'
+      - 'AMADEUS_MCP_URL=your_mcp_url,AMADEUS_CLIENT_ID=your_id'
+
+images:
+  - 'gcr.io/$PROJECT_ID/midnight-hold-agent'
